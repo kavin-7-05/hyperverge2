@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+pdfplumber
+openai
+python-multipart
+aiofiles

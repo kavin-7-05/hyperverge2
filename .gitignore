@@ -1,0 +1,6 @@
+legal/
+__pycache__/
+*.pyc
+uploads/
+*.zip
+pdf_files/

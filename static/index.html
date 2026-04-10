@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyperverge | Legal AI Document Extractor</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="background-glow"></div>
+
+    <header>
+        <div class="container h-container">
+            <div class="logo">
+                <i data-lucide="scale"></i>
+                <span>Hyperverge <span class="accent">Legal AI</span></span>
+            </div>
+            <div class="header-status" id="headerStatus">
+                <span class="status-dot"></span>
+                System Ready
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Top row: Upload + Document Library -->
+        <div class="top-row">
+
+            <!-- Upload Section -->
+            <section class="upload-section glass">
+                <div class="section-title">
+                    <i data-lucide="upload-cloud"></i>
+                    <h2>Upload Document</h2>
+                </div>
+                <p class="section-subtitle">Drop a legal contract PDF for instant extraction.</p>
+
+                <div class="drop-zone" id="dropZone">
+                    <input type="file" id="fileInput" accept=".pdf" multiple hidden>
+                    <div class="drop-zone-content">
+                        <div class="icon-circle">
+                            <i data-lucide="file-text"></i>
+                        </div>
+                        <p class="drop-text">Drag &amp; drop your PDF or <span class="browse">browse files</span></p>
+                        <p class="file-info" id="fileInfo">Max size: 20MB</p>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="uploadBtn" class="btn btn-primary" disabled>
+                        <i data-lucide="zap"></i>
+                        Extract Data
+                    </button>
+                </div>
+            </section>
+
+            <!-- Document Library -->
+            <section class="library-section glass">
+                <div class="section-title">
+                    <i data-lucide="library"></i>
+                    <h2>Document Library</h2>
+                </div>
+                <p class="section-subtitle">Switch between uploaded contracts.</p>
+
+                <div class="library-search-container">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="librarySearchInput" placeholder="Search across documents...">
+                </div>
+
+                <div id="docLibrary" class="doc-library">
+                    <div class="library-empty">
+                        <i data-lucide="folder-open"></i>
+                        <p>No documents yet</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Main analysis grid -->
+        <div class="main-grid">
+            <!-- Results Section -->
+            <section class="results-section glass">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i data-lucide="database"></i>
+                        <h2>Extracted Analysis</h2>
+                    </div>
+                    <div id="loading" class="spinner-container hidden">
+                        <div class="spinner"></div>
+                        <span>Processing...</span>
+                    </div>
+                </div>
+
+                <div id="resultsContainer" class="results-grid">
+                    <div class="empty-state">
+                        <i data-lucide="search"></i>
+                        <p>No document processed yet. Upload a document to see the structured analysis.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section class="chat-section glass">
+                <div class="section-title">
+                    <i data-lucide="message-square"></i>
+                    <h2>Document Intelligence</h2>
+                </div>
+                <p class="section-subtitle" id="chatSubtitle">Ask any question about the contract clauses or terms.</p>
+
+                <div class="chat-container" id="chatContainer">
+                    <div class="chat-placeholder">
+                        <p>Ask questions like:</p>
+                        <div class="query-chips">
+                            <span class="query-chip">"What is the liability cap?"</span>
+                            <span class="query-chip">"When is the effective date?"</span>
+                            <span class="query-chip">"Are there any non-compete clauses?"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" id="queryInput" placeholder="Enter your question..." autocomplete="off">
+                    <button id="sendBtn" class="btn btn-icon">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container f-container">
+            <p>&copy; 2026 Hyperverge AI. Powered by Advanced Agentic Legal Systems.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
